@@ -17,10 +17,10 @@ st.title("🔍 LogSentry: Anomaly Detection in Logs")
 st.caption("AI Powered Log Analysis for Enhanced Security and Performance Monitoring")
 
 LEVELS = {
-    "INFO": 1,
-    "WARNING": 2,
-    "ERROR": 3,
-    "CRITICAL": 4
+    "INFO": "1",
+    "WARNING": "2",
+    "ERROR": "3",
+    "CRITICAL": "4"
 }
 
 def parse_logs(lines):
@@ -65,7 +65,7 @@ def parse_logs(lines):
     return pd.DataFrame(records)
 
 
-def detect_anamolies(df,contamination):
+def detect_anomalies(df,contamination):
     """Detect anomalies in the log data using Isolation Forest."""    
     
     df = df.copy()
@@ -85,7 +85,7 @@ def detect_anamolies(df,contamination):
     df["prediction"] = model.fit_predict(features)
     
     # Mark anomalies in the DataFrame
-    df["is_anamoly"] = df["prediction"] == -1
+    df["is_anomaly"] = df["prediction"] == -1
     return df
 
 # Sidebar
@@ -132,8 +132,7 @@ sample_logs= """
 261201 150000 1051 WARNING Memory consumption unusually high
 261201 160000 1052 ERROR Failed to process incoming request
 261201 170000 1053 INFO System health check passed
-261201 180000 1054 INFO Application shutdown initiated
-"""
+261201 180000 1054 INFO Application shutdown initiated"""
 
 
 
@@ -153,11 +152,11 @@ if len(df) < 5:
     st.error("Please upload a log file with at least 5 valid log entries for analysis.")
     st.stop()
     
-results = detect_anamolies(df, contamination)
+results = detect_anomalies(df, contamination)
 
 # Metrics 
 total = len(results)
-anomaly_count = int(results["is_anamoly"].sum())
+anomaly_count = int(results["is_anomaly"].sum())
 
 c1, c2, c3 = st.columns(3)
 c1.metric("Total Log Entries", total)
@@ -197,22 +196,22 @@ with right:
     
     st.plotly_chart(fig, use_container_width=True)
 
-# Anamoly Table
-st.subheader("🚨 Detected Anamolies")
+# anomaly Table
+st.subheader("🚨 Detected Anomalies")
 
-anamolies = results[results["is_anamoly"]]
+anomalies = results[results["is_anomaly"]]
 
-if anamolies.empty:
+if anomalies.empty:
     st.success("No anomalies detected in the log file.")
 else:
     st.dataframe(
-        anamolies[["timestamp", "level", "message","message_length"]],
+        anomalies[["timestamp", "level", "message","message_length"]],
         use_container_width=True
     )
 
 st.subheader("All processed logs")
 st.dataframe(
-    results[["timestamp", "level", "message", "is_anamoly"]],
+    results[["timestamp", "level", "message", "is_anomaly"]],
     use_container_width=True    
 )
 
