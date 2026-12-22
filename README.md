@@ -181,4 +181,45 @@ The dashboard provides:
 - Number of entries flagged by the ML model.
 - Severity distribution visualization.
 - Normal versus anomalous log distribution.
--
+- Detailed anomaly records.
+- Downloadable CSV results.
+
+---
+
+## ⚠️ Limitations
+
+LogSentry is a lightweight anomaly detection prototype intended for exploratory log analysis.
+
+- An anomaly does not necessarily indicate a security incident or system failure.
+- Isolation Forest identifies statistical outliers based on the selected numerical features; it does not understand the semantic meaning of log messages.
+- Detection results depend on the quality and characteristics of the input data.
+- The current parser supports the documented compact log format rather than every logging format.
+- The contamination parameter influences the number of entries expected to be anomalous.
+
+The results should be treated as potential investigation signals rather than confirmed incidents.
+
+---
+
+## 🔮 Future Improvements
+
+Potential areas for further development include:
+
+- Support for additional log formats.
+- Semantic log analysis using NLP or embedding-based approaches.
+- More advanced anomaly detection techniques.
+- Time-series anomaly visualization.
+- Log clustering and recurring error pattern identification.
+- Real-time log ingestion and monitoring.
+
+---
+
+## 👨‍💻 Author
+
+**Nimish Sharma**
+
+
+---
+
+## 📜 License
+
+This project is open-source and available for educational and portfolio purposes. No formal license has been added yet.
