@@ -13,9 +13,9 @@ The dashboard transforms raw log files into structured data, highlights potentia
 
 ## 🚀 Live Demo
 
-**Live Application:** [Add your Render URL here]
+**Live Application:** https://logsentrystreamlit-run-app-py-server.onrender.com
 
-**GitHub Repository:** [Add your GitHub repository URL here]
+**GitHub Repository:** https://github.com/Nimish-2612/LogSentry
 
 ---
 
